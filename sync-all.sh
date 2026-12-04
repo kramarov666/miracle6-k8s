@@ -58,7 +58,6 @@ sync_wave -1 \
     elastic-operator
 
 sync_wave 0 \
-    external-secrets \
     miracle6
 
 sync_wave 1 \
