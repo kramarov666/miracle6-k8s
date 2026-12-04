@@ -1,0 +1,43 @@
+global:
+  enabled: true
+  argocd:
+    enabled: true
+  acls:
+    tolerations: |
+      - key: CriticalAddonsOnly
+        operator: Equal
+        value: "true"
+        effect: NoSchedule
+server:
+  enabled: true
+  replicas: 1
+  bootstrapExpect: 1
+  storage: 1Gi
+  nodeSelector: |
+    name: system-node
+  tolerations: |
+    - key: CriticalAddonsOnly
+      operator: Equal
+      value: "true"
+      effect: NoSchedule
+  affinity: |
+    podAntiAffinity:
+      preferredDuringSchedulingIgnoredDuringExecution:
+        - weight: 100
+          podAffinityTerm:
+            topologyKey: kubernetes.io/hostname
+            labelSelector:
+              matchLabels:
+                app: consul
+                release: consul
+                component: server
+connectInject:
+  enabled: false
+webhookCertManager:
+  nodeSelector: |
+    name: system-node
+  tolerations: |
+    - key: CriticalAddonsOnly
+      operator: Equal
+      value: "true"
+      effect: NoSchedule
