@@ -1,0 +1,151 @@
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ping-a
+  namespace: miracle6
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ping-a
+  template:
+    metadata:
+      labels:
+        app: ping-a
+    spec:
+      nodeSelector:
+        karpenter-node: "true"
+      tolerations:
+        - key: KarpenterNodePool
+          operator: Equal
+          value: "true"
+          effect: NoSchedule
+      containers:
+        - name: a
+          image: abcd-project-a
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: kafka-ping-config
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ping-b
+  namespace: miracle6
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ping-b
+  template:
+    metadata:
+      labels:
+        app: ping-b
+    spec:
+      nodeSelector:
+        karpenter-node: "true"
+      tolerations:
+        - key: KarpenterNodePool
+          operator: Equal
+          value: "true"
+          effect: NoSchedule
+      containers:
+        - name: b
+          image: abcd-project-b
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: kafka-ping-config
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ping-c
+  namespace: miracle6
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ping-c
+  template:
+    metadata:
+      labels:
+        app: ping-c
+    spec:
+      nodeSelector:
+        karpenter-node: "true"
+      tolerations:
+        - key: KarpenterNodePool
+          operator: Equal
+          value: "true"
+          effect: NoSchedule
+      containers:
+        - name: c
+          image: abcd-project-c
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: kafka-ping-config
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ping-d
+  namespace: miracle6
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ping-d
+  template:
+    metadata:
+      labels:
+        app: ping-d
+    spec:
+      nodeSelector:
+        karpenter-node: "true"
+      tolerations:
+        - key: KarpenterNodePool
+          operator: Equal
+          value: "true"
+          effect: NoSchedule
+      containers:
+        - name: d
+          image: abcd-project-d
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: kafka-ping-config
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ping-e
+  namespace: miracle6
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ping-e
+  template:
+    metadata:
+      labels:
+        app: ping-e
+    spec:
+      nodeSelector:
+        karpenter-node: "true"
+      tolerations:
+        - key: KarpenterNodePool
+          operator: Equal
+          value: "true"
+          effect: NoSchedule
+      containers:
+        - name: e
+          image: abcd-project-e
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - configMapRef:
+                name: kafka-ping-config

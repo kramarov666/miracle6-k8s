@@ -1,0 +1,20 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - abcd-deployments.yaml
+images:
+  - name: abcd-project-a
+    newName: kramarov555/abcd-project-a
+    newTag: latest
+  - name: abcd-project-b
+    newName: kramarov555/abcd-project-b
+    newTag: latest
+  - name: abcd-project-c
+    newName: kramarov555/abcd-project-c
+    newTag: latest
+  - name: abcd-project-d
+    newName: kramarov555/abcd-project-d
+    newTag: latest
+  - name: abcd-project-e
+    newName: kramarov555/abcd-project-e
+    newTag: latest
