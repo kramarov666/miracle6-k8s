@@ -5,16 +5,16 @@ resources:
 images:
   - name: abcd-project-a
     newName: kramarov555/abcd-project-a
-    newTag: v1.0.0-afc69e6c
+    newTag: v1.0.0-cc179124
   - name: abcd-project-b
     newName: kramarov555/abcd-project-b
-    newTag: v1.0.0-afc69e6c
+    newTag: v1.0.0-cc179124
   - name: abcd-project-c
     newName: kramarov555/abcd-project-c
-    newTag: v1.0.0-afc69e6c
+    newTag: v1.0.0-cc179124
   - name: abcd-project-d
     newName: kramarov555/abcd-project-d
-    newTag: v1.0.0-afc69e6c
+    newTag: v1.0.0-cc179124
   - name: abcd-project-e
     newName: kramarov555/abcd-project-e
-    newTag: v1.0.0-afc69e6c
+    newTag: v1.0.0-cc179124
