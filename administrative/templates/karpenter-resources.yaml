@@ -59,4 +59,4 @@ spec:
     - tags:
         "karpenter.sh/discovery": {{ required "clusterName must be set" .Values.clusterName | quote }}
   tags:
-{{- toYaml (required "tags must be set" .Values.tags) | nindent 4 }}
+{{- toYaml (required "karpenterTags must be set" .Values.karpenterTags) | nindent 4 }}
